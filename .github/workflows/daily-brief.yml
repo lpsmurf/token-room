@@ -1,0 +1,95 @@
+name: Token Room daily brief
+
+# Builds one brief per mint in apps/token-room/watchlist.json and opens a pull request with the
+# new reports (main is never pushed to directly). Nothing is signed or anchored: a founder anchors a
+# report from its page with their own wallet. Needs the COINGECKO_API_KEY secret; SOLANA_RPC_URL is
+# optional. The repository setting "Allow GitHub Actions to create and approve pull requests" must be on.
+#
+# CI note: pull requests opened with the default github.token do not trigger the pull_request CI
+# workflow (GitHub blocks workflow recursion). So this job runs the same checks as ci.yml itself
+# (lint, typecheck, test, boundary, build) before it opens the PR. A maintainer who wants the
+# regular CI run on the PR can close and reopen it.
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-brief
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip when the watchlist is empty
+        id: watch
+        run: |
+          n=$(node -e 'const w=require("./apps/token-room/watchlist.json");console.log((w.mints||[]).length)')
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+      - uses: pnpm/action-setup@v4
+        if: steps.watch.outputs.count != '0'
+      - uses: actions/setup-node@v4
+        if: steps.watch.outputs.count != '0'
+        with:
+          node-version: 22
+          cache: pnpm
+      - if: steps.watch.outputs.count != '0'
+        run: pnpm install --frozen-lockfile
+      - name: Build briefs
+        id: run
+        if: steps.watch.outputs.count != '0'
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+        # A failing token still lets the others through; the PR lists which failed.
+        run: pnpm --filter @long-tail/token-room cli daily --summary "$RUNNER_TEMP/summary.md" || echo "partial=true" >> "$GITHUB_OUTPUT"
+      # Mandatory: every saved report must parse, match the schema, carry finite sourced figures, a
+      # grounded narrative, its own hash and a valid latest pointer. Fails the job before anything is staged.
+      - name: Validate the saved reports
+        if: steps.watch.outputs.count != '0'
+        run: pnpm --filter @long-tail/token-room validate-reports
+      # Same steps as ci.yml's "check" job, run after the briefs are written (so the new report files are
+      # checked too) and before they are committed, because the PR below will not trigger CI.
+      - name: Validate the repository (same checks as CI)
+        if: steps.watch.outputs.count != '0'
+        run: |
+          pnpm lint
+          pnpm typecheck
+          pnpm test
+          pnpm check:boundary
+          pnpm build
+      - name: Open a pull request with the new reports
+        if: steps.watch.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # -f so a stray .gitignore rule can never hide a generated report.
+          git add -f apps/token-room/reports
+          if git diff --cached --quiet; then
+            echo "No new reports."; exit 0
+          fi
+          day=$(date -u +%F)
+          # The attempt number keeps a re-run of a failed job from pushing to an existing branch.
+          branch="daily-brief/$day-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "token-room: daily briefs $day"
+          git push -u origin "$branch"
+          {
+            cat "$RUNNER_TEMP/summary.md"
+            printf '\n\nChecks (lint, typecheck, test, boundary, build) already passed in the workflow run. '
+            printf 'CI does not auto-trigger on PRs opened by github.token; close and reopen this PR to run it.\n'
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --base "${GITHUB_REF_NAME}" --head "$branch" \
+            --title "Token Room daily briefs $day" --body-file "$RUNNER_TEMP/body.md"
+      - name: Fail when a token failed
+        if: steps.run.outputs.partial == 'true'
+        run: exit 1

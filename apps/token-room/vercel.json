@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "pnpm install --frozen-lockfile --filter @long-tail/token-room...",
+  "ignoreCommand": "bash ../../scripts/vercel-ignore.sh"
+}

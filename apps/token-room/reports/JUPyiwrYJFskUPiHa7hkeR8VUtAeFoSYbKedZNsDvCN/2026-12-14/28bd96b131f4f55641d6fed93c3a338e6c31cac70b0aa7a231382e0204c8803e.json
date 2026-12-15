@@ -1,0 +1,540 @@
+{
+  "version": 1,
+  "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+  "asOf": "2026-12-14T15:48:31.558Z",
+  "sections": [
+    {
+      "id": "price",
+      "title": "Price",
+      "status": "ok",
+      "figureIds": [
+        "price",
+        "volume24h",
+        "fdv",
+        "change24h"
+      ],
+      "summary": "Price $0.197; it fell 1.9% over the last day in the deepest pool, with $1.71M traded.",
+      "summaryTemplate": "Price {{fig:price}}; it {{chg:change24h}} over the last day in the deepest pool, with {{fig:volume24h}} traded."
+    },
+    {
+      "id": "liquidity",
+      "title": "Liquidity",
+      "status": "ok",
+      "figureIds": [
+        "liquidityTotal",
+        "poolCount",
+        "deepestPool",
+        "eligiblePools",
+        "priceGap"
+      ],
+      "summary": "$3.03M of liquidity across 20 pools; the deepest holds $1.36M. Prices differ by up to 1.5% between pools.",
+      "summaryTemplate": "{{fig:liquidityTotal}} of liquidity across {{fig:poolCount}} pools; the deepest holds {{fig:deepestPool}}. Prices differ by up to {{fig:priceGap}} between pools."
+    },
+    {
+      "id": "holders",
+      "title": "Holders",
+      "status": "ok",
+      "figureIds": [
+        "top10Share",
+        "top1Share",
+        "holderCount",
+        "holderChange30d"
+      ],
+      "summary": "The largest wallets together hold 64.7%; the single largest holds 24.8%. 824,401 holders (fell 0.5% over the last month).",
+      "summaryTemplate": "The largest wallets together hold {{fig:top10Share}}; the single largest holds {{fig:top1Share}}. {{fig:holderCount}} holders ({{chg:holderChange30d}} over the last month).",
+      "watch": "A majority of the supply sits in the largest wallets.",
+      "watchTemplate": "A majority of the supply sits in the largest wallets."
+    },
+    {
+      "id": "authorities",
+      "title": "Mint and freeze authority",
+      "status": "ok",
+      "figureIds": [
+        "mintAuthority",
+        "freezeAuthority"
+      ],
+      "summary": "Mint and freeze authority are both renounced: supply is fixed and accounts cannot be frozen.",
+      "summaryTemplate": "Mint and freeze authority are both renounced: supply is fixed and accounts cannot be frozen."
+    },
+    {
+      "id": "trading",
+      "title": "Trading patterns",
+      "status": "ok",
+      "figureIds": [
+        "tradesSampled",
+        "roundTripWallets",
+        "equalSizeTrades",
+        "volumeToLiquidity"
+      ],
+      "summary": "In 300 recent trades: 5 wallets bought and sold within minutes, 28 trades came in repeated equal sizes, and daily volume is 0.56x liquidity.",
+      "summaryTemplate": "In {{fig:tradesSampled}} recent trades: {{fig:roundTripWallets}} wallets bought and sold within minutes, {{fig:equalSizeTrades}} trades came in repeated equal sizes, and daily volume is {{fig:volumeToLiquidity}} liquidity.",
+      "watch": "Pattern seen that can indicate wash trading; check the wallets before drawing conclusions.",
+      "watchTemplate": "Pattern seen that can indicate wash trading; check the wallets before drawing conclusions."
+    }
+  ],
+  "figures": {
+    "price": {
+      "label": "Price",
+      "format": "usd",
+      "figure": {
+        "kind": "figure",
+        "value": 0.1974176025,
+        "unit": "USD",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c1",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/tokens/{address}",
+            "asOf": "2026-12-14T15:48:29.565Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:29.565Z",
+        "stale": false
+      }
+    },
+    "volume24h": {
+      "label": "24 h volume",
+      "format": "usd",
+      "figure": {
+        "kind": "figure",
+        "value": 1714253.78852033,
+        "unit": "USD",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c1",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/tokens/{address}",
+            "asOf": "2026-12-14T15:48:29.565Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:29.565Z",
+        "stale": false
+      }
+    },
+    "fdv": {
+      "label": "Fully diluted value",
+      "format": "usd",
+      "figure": {
+        "kind": "figure",
+        "value": 1354577982.69924,
+        "unit": "USD",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c1",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/tokens/{address}",
+            "asOf": "2026-12-14T15:48:29.565Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:29.565Z",
+        "stale": false
+      }
+    },
+    "change24h": {
+      "label": "24 h change (deepest pool)",
+      "format": "pct",
+      "figure": {
+        "kind": "figure",
+        "value": -1.89,
+        "unit": "pct",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c2",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/tokens/{address}/pools",
+            "asOf": "2026-12-14T15:48:29.960Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:29.960Z",
+        "stale": false
+      },
+      "change": true
+    },
+    "liquidityTotal": {
+      "label": "Liquidity across pools",
+      "format": "usd",
+      "figure": {
+        "kind": "figure",
+        "value": 3034309.9688999997,
+        "unit": "USD",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c2",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/tokens/{address}/pools",
+            "asOf": "2026-12-14T15:48:29.960Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:29.960Z",
+        "stale": false
+      }
+    },
+    "poolCount": {
+      "label": "Pools",
+      "format": "count",
+      "figure": {
+        "kind": "figure",
+        "value": 20,
+        "unit": "count",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c2",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/tokens/{address}/pools",
+            "asOf": "2026-12-14T15:48:29.960Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:29.960Z",
+        "stale": false
+      }
+    },
+    "deepestPool": {
+      "label": "Deepest pool liquidity",
+      "format": "usd",
+      "figure": {
+        "kind": "figure",
+        "value": 1362770.4364,
+        "unit": "USD",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c2",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/tokens/{address}/pools",
+            "asOf": "2026-12-14T15:48:29.960Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:29.960Z",
+        "stale": false
+      }
+    },
+    "eligiblePools": {
+      "label": "Pools deep enough to compare",
+      "format": "count",
+      "figure": {
+        "kind": "figure",
+        "value": 20,
+        "unit": "count",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c2",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/tokens/{address}/pools",
+            "asOf": "2026-12-14T15:48:29.960Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:29.960Z",
+        "stale": false
+      }
+    },
+    "priceGap": {
+      "label": "Largest price gap between pools",
+      "format": "pct",
+      "figure": {
+        "kind": "figure",
+        "value": 1.531938078676836,
+        "unit": "pct",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c2",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/tokens/{address}/pools",
+            "asOf": "2026-12-14T15:48:29.960Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:29.960Z",
+        "stale": false
+      }
+    },
+    "top10Share": {
+      "label": "Share held by the ten largest wallets",
+      "format": "pct",
+      "figure": {
+        "kind": "figure",
+        "value": 64.7167,
+        "unit": "pct",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c3",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/tokens/{address}/top_holders",
+            "asOf": "2026-12-14T15:48:30.383Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:30.383Z",
+        "stale": false
+      }
+    },
+    "top1Share": {
+      "label": "Share held by the largest wallet",
+      "format": "pct",
+      "figure": {
+        "kind": "figure",
+        "value": 24.776,
+        "unit": "pct",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c3",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/tokens/{address}/top_holders",
+            "asOf": "2026-12-14T15:48:30.383Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:30.383Z",
+        "stale": false
+      }
+    },
+    "holderCount": {
+      "label": "Holders",
+      "format": "count",
+      "figure": {
+        "kind": "figure",
+        "value": 824401,
+        "unit": "count",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c4",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/tokens/{address}/holders_chart",
+            "asOf": "2026-12-14T15:48:30.680Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:30.680Z",
+        "stale": false
+      }
+    },
+    "holderChange30d": {
+      "label": "Holder change, 30 days",
+      "format": "pct",
+      "figure": {
+        "kind": "figure",
+        "value": -0.5029158741346516,
+        "unit": "pct",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c4",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/tokens/{address}/holders_chart",
+            "asOf": "2026-12-14T15:48:30.680Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:30.680Z",
+        "stale": false
+      },
+      "change": true
+    },
+    "mintAuthority": {
+      "label": "Mint authority",
+      "format": "text",
+      "figure": {
+        "kind": "figure",
+        "value": "renounced",
+        "unit": "text",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c5",
+            "source": "solana-rpc",
+            "endpoint": "getAccountInfo",
+            "asOf": "2026-12-14T15:48:31.013Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:31.013Z",
+        "stale": false
+      }
+    },
+    "freezeAuthority": {
+      "label": "Freeze authority",
+      "format": "text",
+      "figure": {
+        "kind": "figure",
+        "value": "renounced",
+        "unit": "text",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c5",
+            "source": "solana-rpc",
+            "endpoint": "getAccountInfo",
+            "asOf": "2026-12-14T15:48:31.013Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:31.013Z",
+        "stale": false
+      }
+    },
+    "tradesSampled": {
+      "label": "Recent trades sampled (deepest pool)",
+      "format": "count",
+      "figure": {
+        "kind": "figure",
+        "value": 300,
+        "unit": "count",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c6",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/pools/{address}/trades",
+            "asOf": "2026-12-14T15:48:31.554Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:31.554Z",
+        "stale": false
+      }
+    },
+    "roundTripWallets": {
+      "label": "Wallets that bought and sold within 10 minutes",
+      "format": "count",
+      "figure": {
+        "kind": "figure",
+        "value": 5,
+        "unit": "count",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c6",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/pools/{address}/trades",
+            "asOf": "2026-12-14T15:48:31.554Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:31.554Z",
+        "stale": false
+      }
+    },
+    "equalSizeTrades": {
+      "label": "Trades in repeated equal sizes",
+      "format": "count",
+      "figure": {
+        "kind": "figure",
+        "value": 28,
+        "unit": "count",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c6",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/pools/{address}/trades",
+            "asOf": "2026-12-14T15:48:31.554Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:31.554Z",
+        "stale": false
+      }
+    },
+    "volumeToLiquidity": {
+      "label": "24 h volume to liquidity",
+      "format": "ratio",
+      "figure": {
+        "kind": "figure",
+        "value": 0.5649567137472717,
+        "unit": "ratio",
+        "sources": [
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c1",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/tokens/{address}",
+            "asOf": "2026-12-14T15:48:29.565Z"
+          },
+          {
+            "callId": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c2",
+            "source": "coingecko",
+            "endpoint": "/onchain/networks/solana/tokens/{address}/pools",
+            "asOf": "2026-12-14T15:48:29.960Z"
+          }
+        ],
+        "asOf": "2026-12-14T15:48:29.565Z",
+        "stale": false
+      }
+    }
+  },
+  "narrativeTemplate": "Daily brief. Price {{fig:price}}; it {{chg:change24h}} over the last day in the deepest pool, with {{fig:volume24h}} traded. {{fig:liquidityTotal}} of liquidity across {{fig:poolCount}} pools; the deepest holds {{fig:deepestPool}}. Prices differ by up to {{fig:priceGap}} between pools. The largest wallets together hold {{fig:top10Share}}; the single largest holds {{fig:top1Share}}. {{fig:holderCount}} holders ({{chg:holderChange30d}} over the last month). Mint and freeze authority are both renounced: supply is fixed and accounts cannot be frozen. In {{fig:tradesSampled}} recent trades: {{fig:roundTripWallets}} wallets bought and sold within minutes, {{fig:equalSizeTrades}} trades came in repeated equal sizes, and daily volume is {{fig:volumeToLiquidity}} liquidity. What to watch: A majority of the supply sits in the largest wallets. Pattern seen that can indicate wash trading; check the wallets before drawing conclusions.",
+  "narrative": "Daily brief. Price $0.197; it fell 1.9% over the last day in the deepest pool, with $1.71M traded. $3.03M of liquidity across 20 pools; the deepest holds $1.36M. Prices differ by up to 1.5% between pools. The largest wallets together hold 64.7%; the single largest holds 24.8%. 824,401 holders (fell 0.5% over the last month). Mint and freeze authority are both renounced: supply is fixed and accounts cannot be frozen. In 300 recent trades: 5 wallets bought and sold within minutes, 28 trades came in repeated equal sizes, and daily volume is 0.56x liquidity. What to watch: A majority of the supply sits in the largest wallets. Pattern seen that can indicate wash trading; check the wallets before drawing conclusions.",
+  "attribution": {
+    "text": "Data provided by CoinGecko (https://www.coingecko.com/en/api). On-chain data provided by GeckoTerminal (https://www.geckoterminal.com).",
+    "links": {
+      "coingecko": "https://www.coingecko.com/en/api",
+      "geckoterminal": "https://www.geckoterminal.com"
+    }
+  },
+  "narrativeSource": "template",
+  "callLog": [
+    {
+      "id": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c1",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/{address}",
+      "params": {
+        "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+      },
+      "requestedAt": "2026-12-14T15:48:28.953Z",
+      "respondedAt": "2026-12-14T15:48:29.565Z",
+      "status": 200,
+      "durationMs": 611,
+      "cacheHit": false
+    },
+    {
+      "id": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c2",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/{address}/pools",
+      "params": {
+        "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+      },
+      "requestedAt": "2026-12-14T15:48:29.565Z",
+      "respondedAt": "2026-12-14T15:48:29.960Z",
+      "status": 200,
+      "durationMs": 395,
+      "cacheHit": false
+    },
+    {
+      "id": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c3",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/{address}/top_holders",
+      "params": {
+        "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+        "holders": "40"
+      },
+      "requestedAt": "2026-12-14T15:48:30.018Z",
+      "respondedAt": "2026-12-14T15:48:30.383Z",
+      "status": 200,
+      "durationMs": 365,
+      "cacheHit": false
+    },
+    {
+      "id": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c4",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/{address}/holders_chart",
+      "params": {
+        "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+        "days": "30"
+      },
+      "requestedAt": "2026-12-14T15:48:30.384Z",
+      "respondedAt": "2026-12-14T15:48:30.680Z",
+      "status": 200,
+      "durationMs": 296,
+      "cacheHit": false
+    },
+    {
+      "id": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c5",
+      "source": "solana-rpc",
+      "endpoint": "getAccountInfo",
+      "params": {
+        "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+      },
+      "requestedAt": "2026-12-14T15:48:30.682Z",
+      "respondedAt": "2026-12-14T15:48:31.013Z",
+      "status": 200,
+      "durationMs": 331,
+      "cacheHit": false
+    },
+    {
+      "id": "b8281c79-6b04-4172-a2e9-5fcee51b64e1-c6",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/{address}/trades",
+      "params": {
+        "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg"
+      },
+      "requestedAt": "2026-12-14T15:48:31.014Z",
+      "respondedAt": "2026-12-14T15:48:31.554Z",
+      "status": 200,
+      "durationMs": 540,
+      "cacheHit": false
+    }
+  ],
+  "name": "Jupiter",
+  "symbol": "JUP"
+}

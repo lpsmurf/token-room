@@ -1,0 +1,11 @@
+# Default gitleaks rules, plus one allowlist: Solana addresses in the
+# Payout Index snapshot are public token mints, not secrets.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public Solana token mint addresses in the payout snapshot"
+paths = ['''apps/payout-index/data/snapshot\.json''']
+regexTarget = "line"
+regexes = ['''"token_address":\s*"[1-9A-HJ-NP-Za-km-z]{32,44}"''']
+condition = "AND"
