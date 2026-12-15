@@ -3,9 +3,15 @@
 A reporting agent for token founders: a daily brief and an investor update with every number traced to CoinGecko and the report hash on Solana.
 
 **Track:** AI Agents · Long Tail hackathon (CoinGecko API × Superteam)
-**Live:** {URL} · **Demo video (≤ 3 min):** {URL}
+**Live:** https://token-room-two.vercel.app · **Code:** https://github.com/lpsmurf/token-room · **Demo video (≤ 3 min):** coming soon
 
-{2–4 screenshots or GIFs}
+<p align="center">
+  <img src="./docs/assets/screen-home.png" alt="Token Room: a daily brief for your own token, with every number traced to CoinGecko" width="880" />
+</p>
+<p align="center">
+  <img src="./docs/assets/screen-detail.png" alt="A daily brief for JUP, with a source link under every figure" width="430" />
+  <img src="./docs/assets/screen-more.png" alt="How Token Room works: add a mint, get a brief, anchor its hash on Solana" width="430" />
+</p>
 
 ## What it does
 Token Room writes a daily brief on a founder's own Solana token: price and volume, liquidity in each
